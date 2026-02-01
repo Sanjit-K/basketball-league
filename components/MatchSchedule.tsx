@@ -43,11 +43,14 @@ export default function MatchSchedule({ teamName }: { teamName: string }) {
   if (matches.length === 0) return <p>No matches found for {teamName}.</p>;
 
   return (
-    <div className="mt-8 bg-white/10 p-6 rounded-lg shadow-lg backdrop-blur-md border border-white/20">
-      <h2 className="text-2xl font-bold text-white text-center mb-4">Match Schedule</h2>
-      <Table className="text-white">
+    <div className="mt-8 surface-card rounded-lg p-6 md:p-8">
+      <div className="text-center mb-4">
+        <p className="eyebrow mb-2">Schedule</p>
+        <h2 className="text-2xl font-semibold text-white">Match Schedule</h2>
+      </div>
+      <Table className="text-white rounded-lg overflow-hidden border border-white/10">
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-white/5 text-white/60 uppercase text-xs tracking-wider">
             <TableCell>Date</TableCell>
             <TableCell>Time</TableCell>
             <TableCell>Opponent</TableCell>
@@ -75,12 +78,12 @@ export default function MatchSchedule({ teamName }: { teamName: string }) {
                 : `${match["Score 1"]} - ${match["Score 2"]}`;
 
             return (
-              <TableRow key={index} className="text-center">
+              <TableRow key={index} className="text-center border-b border-white/5 hover:bg-white/5 transition-colors">
                 <TableCell>{match.Date}</TableCell>
                 <TableCell>{match.Time}</TableCell>
                 <TableCell>
                   <Link href={`/team/${encodedOpponent}`}>
-                    <span className="text-blue-400 hover:underline hover:text-blue-300 transition">
+                    <span className="text-blue-300 hover:underline hover:text-blue-200 transition">
                       {opponent.toUpperCase().replace(/-/g, " ")}
                     </span>
                   </Link>

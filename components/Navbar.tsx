@@ -18,14 +18,14 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 border-b border-gray-800/30 backdrop-blur-sm bg-gray-900/70 z-50">
-      <div className="container mx-auto py-2 px-4 flex items-center justify-between">
-        <Link href="/" className="relative w-48 h-20 right-10">
+    <header className="fixed top-0 left-0 right-0 border-b border-white/10 bg-black/30 z-50">
+      <div className="container mx-auto py-4 px-4 flex items-center justify-between">
+        <Link href="/" className="relative w-56 h-16 sm:w-72 sm:h-20">
           <Image
             src="/logodih.png"
             alt="Dallas International Hoopers Logo"
             fill
-            style={{ objectFit: "contain"}}
+            style={{ objectFit: "contain" }}
             
             priority
           />
@@ -33,7 +33,7 @@ export default function Navbar() {
 
         {/* Hamburger button - visible on small screens */}
         <button
-          className="md:hidden text-white focus:outline-none"
+          className="md:hidden text-white/80 focus:outline-none"
           aria-label="Toggle menu"
           onClick={() => setMenuOpen(!menuOpen)}
         >
@@ -68,19 +68,19 @@ export default function Navbar() {
         <nav
           className={`${
             menuOpen ? "block" : "hidden"
-          } absolute top-full left-0 right-0 bg-gray-900/90 border-b border-gray-800 md:static md:flex md:bg-transparent md:border-none md:space-x-8`}
+          } absolute top-full left-0 right-0 bg-black/90 border-b border-white/10 md:static md:flex md:bg-transparent md:border-none md:space-x-10`}
         >
-          <ul className="flex flex-col md:flex-row px-4 md:px-0 py-2 md:py-0 md:space-x-6 space-y-2 md:space-y-0">
+          <ul className="flex flex-col md:flex-row px-4 md:px-0 py-2 md:py-0 md:space-x-10 space-y-2 md:space-y-0">
             {tabs.map((tab) => {
                 const isActive = pathname === tab.href;
                 return (
                 <li key={tab.name}>
                     <Link
                     href={tab.href}
-                    className={`block text-lg font-medium px-3 py-2 rounded-md transition-colors ${
+                    className={`block text-xs uppercase tracking-[0.3em] text-white/70 transition-colors ${
                         isActive
-                        ? "bg-primary text-white"
-                        : "text-gray-400 hover:text-white hover:bg-gray-700"
+                        ? "text-white"
+                        : "hover:text-white"
                     }`}
                     onClick={() => setMenuOpen(false)}
                     >

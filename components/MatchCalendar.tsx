@@ -44,15 +44,18 @@ export default function MatchCalendar() {
   );
 
   return (
-    <div className="mt-8 bg-white/10 p-6 rounded-lg shadow-lg backdrop-blur-md border border-white/20">
-      <h2 className="text-2xl font-bold text-white text-center mb-4">Match Calendar</h2>
+    <div className="mt-8 surface-card rounded-lg p-6 md:p-8">
+      <div className="text-center mb-4">
+        <p className="eyebrow mb-2">Calendar</p>
+        <h2 className="text-2xl font-semibold text-white">Match Calendar</h2>
+      </div>
 
       <div className="flex flex-col md:flex-row gap-6 justify-center items-start">
         <Calendar
           mode="single"
           selected={selectedDate}
           onSelect={setSelectedDate}
-          className="rounded-md border border-white/20 bg-white/5 text-white shadow-md"
+          className="rounded-lg border border-white/10 bg-white/5 text-white shadow-md"
 
         />
 
@@ -84,7 +87,7 @@ export default function MatchCalendar() {
                 return (
                   <li
                     key={idx}
-                    className="bg-white/10 p-4 rounded-lg border border-white/20 shadow-md"
+                    className="bg-white/5 p-4 rounded-lg border border-white/10 shadow-md"
                   >
                     <p className="font-medium text-lg">
                       {match["Team 1"].toUpperCase().replace(/-/g, " ")} vs {match["Team 2"].toUpperCase().replace(/-/g, " ")}

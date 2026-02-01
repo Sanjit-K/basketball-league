@@ -55,59 +55,60 @@ export default function Leaderboard() {
   }, [teams]);
 
   return (
-    <section className="max-w-4xl mx-auto p-4 sm:p-8 pt-4 bg-gray-900/70 rounded-xl shadow-lg text-white">
-      <h2 className="text-3xl sm:text-4xl font-semibold mb-6 text-center tracking-wide pt-20">
-        Team Leaderboard
-      </h2>
-
-      {loading ? (
-        <p className="text-center text-gray-400 py-10 italic">Loading teams...</p>
-      ) : sortedTeams.length === 0 ? (
-        <p className="text-center text-gray-500 py-10 italic">
-          No verified teams registered yet
-        </p>
-      ) : (
-        <div className="overflow-x-auto pt-4">
-          <Table className="min-w-[320px] sm:min-w-full rounded-lg overflow-hidden">
-            <TableCaption className="text-gray-400 text-sm italic mt-2">
-              Ranked by wins (losses shown for info only)
-            </TableCaption>
-            <TableHeader>
-              <TableRow className="bg-gray-800 uppercase text-gray-400 text-xs sm:text-sm tracking-wider">
-                <TableHead className="w-10 text-center">#</TableHead>
-                <TableHead className="text-left pl-4">Team Name</TableHead>
-                <TableHead className="w-16 text-center">Wins</TableHead>
-                <TableHead className="w-16 text-center">Losses</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {sortedTeams.map((team, index) => (
-                <TableRow
-                  key={team.id}
-                  className={
-                    index % 2 === 0
-                      ? "bg-gray-800 hover:bg-gray-700 transition-colors duration-200"
-                      : "bg-gray-700 hover:bg-gray-600 transition-colors duration-200"
-                  }
-                >
-                  <TableCell className="text-center font-semibold text-primary-400 text-sm sm:text-base">
-                    {index + 1}
-                  </TableCell>
-                  <TableCell className="pl-4 font-medium text-white text-sm sm:text-base truncate max-w-[150px] sm:max-w-none">
-                    {team.name}
-                  </TableCell>
-                  <TableCell className="text-center font-semibold text-green-400 text-sm sm:text-base">
-                    {team.wins}
-                  </TableCell>
-                  <TableCell className="text-center font-semibold text-red-400 text-sm sm:text-base">
-                    {team.losses}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 text-white">
+      <div className="surface-card rounded-xl px-6 py-10 sm:px-10">
+        <div className="text-center mb-8">
+          <p className="eyebrow mb-3">Standings</p>
+          <h2 className="section-title text-2xl sm:text-3xl">
+            Team Leaderboard
+          </h2>
         </div>
-      )}
+
+        {loading ? (
+          <p className="text-center text-white/60 py-10 italic">Loading teams...</p>
+        ) : sortedTeams.length === 0 ? (
+          <p className="text-center text-white/60 py-10 italic">
+            No verified teams registered yet
+          </p>
+        ) : (
+          <div className="overflow-x-auto pt-2">
+            <Table className="min-w-[320px] sm:min-w-full rounded-lg overflow-hidden border border-white/10">
+              <TableCaption className="text-white/50 text-sm mt-3">
+                Ranked by wins (losses shown for info only)
+              </TableCaption>
+              <TableHeader>
+                <TableRow className="bg-white/5 uppercase text-white/50 text-xs sm:text-sm tracking-wider">
+                  <TableHead className="w-10 text-center">#</TableHead>
+                  <TableHead className="text-left pl-4">Team Name</TableHead>
+                  <TableHead className="w-16 text-center">Wins</TableHead>
+                  <TableHead className="w-16 text-center">Losses</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {sortedTeams.map((team, index) => (
+                  <TableRow
+                    key={team.id}
+                    className="border-b border-white/5 hover:bg-white/5 transition-colors duration-200"
+                  >
+                    <TableCell className="text-center font-semibold text-blue-300 text-sm sm:text-base">
+                      {index + 1}
+                    </TableCell>
+                    <TableCell className="pl-4 font-medium text-white text-sm sm:text-base truncate max-w-[150px] sm:max-w-none">
+                      {team.name}
+                    </TableCell>
+                    <TableCell className="text-center font-semibold text-green-300 text-sm sm:text-base">
+                      {team.wins}
+                    </TableCell>
+                    <TableCell className="text-center font-semibold text-red-300 text-sm sm:text-base">
+                      {team.losses}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

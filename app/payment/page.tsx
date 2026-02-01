@@ -2,7 +2,6 @@
 
 import { useEffect, Suspense } from "react";
 import confetti from "canvas-confetti";
-import Navbar from "@/components/Navbar";
 import { useSearchParams } from "next/navigation";
 
 function PaymentContent() {
@@ -43,14 +42,17 @@ function PaymentContent() {
   }, []);
 
   return (
-    <div className="max-w-xl mx-auto p-6 text-white pt-40 relative z-10">
-      <h1 className="text-3xl font-bold mb-6 text-center">Payment Instructions</h1>
-      <p className="text-center mb-6 text-lg">
+    <div className="max-w-2xl mx-auto p-6 text-white pt-32 relative z-10">
+      <p className="eyebrow mb-4 text-center">Registration</p>
+      <h1 className="section-title text-3xl sm:text-4xl mb-4 text-center">
+        Payment Instructions
+      </h1>
+      <p className="section-subtitle text-center mb-8">
         Your total amount due is{" "}
         <span className="font-semibold text-green-400">${amount}</span>.
       </p>
 
-      <div className="bg-gray-800 rounded p-6 space-y-4">
+      <div className="surface-card rounded-xl p-8 space-y-4">
         <p>Please send your payment via <strong>Zelle</strong> to:</p>
         <p className="font-mono text-lg text-primary">+1 (214) 830-5303</p>
 
@@ -63,7 +65,7 @@ function PaymentContent() {
           Teams will be verified within 1-2 days after payment is confirmed.
         </p>
 
-        <p className="italic text-gray-400 text-sm">
+        <p className="italic text-white/60 text-sm">
           If you have any questions, please contact us at
           dallasinternationalhoops@gmail.com.
         </p>
@@ -75,7 +77,6 @@ function PaymentContent() {
 export default function PaymentPage() {
   return (
     <>
-      <Navbar />
       <Suspense fallback={<div className="text-white text-center pt-40">Loading...</div>}>
         <PaymentContent />
       </Suspense>

@@ -78,42 +78,45 @@ export default function TeamTable() {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center py-12 px-4 md:px-12 lg:px-24 backdrop-blur-sm bg-gray-900/30 rounded-lg">
+      <div className="flex justify-center items-center py-12 px-4 md:px-12 lg:px-24 surface-panel rounded-2xl">
         <Loader2 className="h-8 w-8 text-primary animate-spin" />
-        <span className="ml-2 text-gray-300">Loading team stats...</span>
+        <span className="ml-2 text-white/70">Loading team stats...</span>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="text-center py-8 px-4 md:px-12 lg:px-24 backdrop-blur-sm bg-gray-900/30 rounded-lg">
-        <p className="text-gray-300">Error: {error}</p>
+      <div className="text-center py-8 px-4 md:px-12 lg:px-24 surface-panel rounded-2xl">
+        <p className="text-white/70">Error: {error}</p>
       </div>
     );
   }
 
   return (
     <div className="px-4 md:px-12 lg:px-24">
-      <div className="backdrop-blur-sm bg-gray-900/30 rounded-xl p-6">
-        <h2 className="text-2xl font-bold mb-6 text-white text-center">Team Stats</h2>
-        <Table>
+      <div className="surface-card rounded-xl p-6 md:p-8">
+        <div className="text-center mb-6">
+          <p className="eyebrow mb-2">Teams</p>
+          <h2 className="section-title text-2xl sm:text-3xl">Team Stats</h2>
+        </div>
+        <Table className="rounded-lg overflow-hidden border border-white/10">
           <TableHeader>
-            <TableRow>
-              <TableHead onClick={() => handleSort('name')}>Team Name</TableHead>
-              <TableHead onClick={() => handleSort('avg_points_scored')}>Avg Points Scored</TableHead>
-              <TableHead onClick={() => handleSort('avg_points_against')}>Avg Points Against</TableHead>
-              <TableHead onClick={() => handleSort('wins')}>Wins</TableHead>
-              <TableHead onClick={() => handleSort('losses')}>Losses</TableHead>
-              <TableHead onClick={() => handleSort('win_percent')}>Win %</TableHead>
+            <TableRow className="bg-white/5 text-white/60 text-xs uppercase tracking-wider">
+              <TableHead onClick={() => handleSort('name')} className="cursor-pointer">Team Name</TableHead>
+              <TableHead onClick={() => handleSort('avg_points_scored')} className="cursor-pointer">Avg Points Scored</TableHead>
+              <TableHead onClick={() => handleSort('avg_points_against')} className="cursor-pointer">Avg Points Against</TableHead>
+              <TableHead onClick={() => handleSort('wins')} className="cursor-pointer">Wins</TableHead>
+              <TableHead onClick={() => handleSort('losses')} className="cursor-pointer">Losses</TableHead>
+              <TableHead onClick={() => handleSort('win_percent')} className="cursor-pointer">Win %</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {sortedTeams.map((team) => (
-              <TableRow key={team.id}>
+              <TableRow key={team.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
                 <TableCell>
                   <Link href={`/team/${team.name}`}>
-                    <span className="text-blue-400 hover:underline hover:text-blue-300 transition">
+                    <span className="text-blue-300 hover:underline hover:text-blue-200 transition">
                       {team.name.toUpperCase().replace(/-/g, " ")}
                     </span>
                   </Link>

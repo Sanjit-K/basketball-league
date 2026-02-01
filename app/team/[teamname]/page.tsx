@@ -53,45 +53,43 @@ export default function TeamPage() {
     return <p className="text-center text-gray-500">No team data available.</p>;
   }  
   return (
-    
-    <div className="relative min-h-screen bg-gradient-to-r from-navy-800 to-black p-6 flex justify-center items-start">
-  <div className="absolute inset-0 bg-white opacity-20 blur-xl"></div>
-  <div className="relative glass shadow-2xl rounded-b-3xl p-6 sm:p-8 md:p-10 w-full max-w-screen-xl backdrop-blur-sm bg-white/10 border border-white/20">
+    <div className="relative min-h-screen p-6 pt-28 flex justify-center items-start">
+  <div className="relative surface-card rounded-xl p-6 sm:p-8 md:p-10 w-full max-w-screen-xl">
     {/* Header with team logo and name */}
     <div className="flex items-center mb-6 flex-col sm:flex-row">
       
-      <h1 className="text-3xl sm:text-4xl font-extrabold text-white text-center sm:text-left">
+      <h1 className="text-3xl sm:text-4xl font-semibold text-white text-center sm:text-left">
         {teamData.name.toUpperCase().replace(/-/g, " ")}
       </h1>
     </div>
 
     {/* Stats display */}
-    <div className="space-y-4 text-white">
+    <div className="space-y-4 text-white/90">
       <div className="overflow-x-auto">
-        <table className="min-w-full text-lg sm:text-xl">
+        <table className="min-w-full text-base sm:text-lg">
           <tbody>
             <tr className="animate-fadeIn">
-              <td className="font-semibold">Average Points Scored:</td>
+              <td className="font-semibold text-white/80">Average Points Scored:</td>
               <td>{teamData.avg_points_scored}</td>
             </tr>
             <tr className="animate-fadeIn delay-100">
-              <td className="font-semibold">Average Points Against:</td>
+              <td className="font-semibold text-white/80">Average Points Against:</td>
               <td>{teamData.avg_points_against}</td>
             </tr>
             <tr className="animate-fadeIn delay-200">
-              <td className="font-semibold">Wins:</td>
+              <td className="font-semibold text-white/80">Wins:</td>
               <td>{teamData.wins}</td>
             </tr>
             <tr className="animate-fadeIn delay-300">
-              <td className="font-semibold">Losses:</td>
+              <td className="font-semibold text-white/80">Losses:</td>
               <td>{teamData.losses}</td>
             </tr>
             <tr className="animate-fadeIn delay-400">
-              <td className="font-semibold">Win Percentage:</td>
+              <td className="font-semibold text-white/80">Win Percentage:</td>
               <td>{Math.floor(teamData.win_percent * 100) / 100}%</td>
             </tr>
             <tr className="animate-fadeIn delay-500">
-              <td className="font-semibold">Members:</td>
+              <td className="font-semibold text-white/80">Members:</td>
               <td>
                 {teamData.members.map((member: string | number | ReactNode, index: Key) => (
                   <p key={index}>{member}</p>
