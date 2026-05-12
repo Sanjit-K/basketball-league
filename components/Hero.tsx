@@ -58,34 +58,56 @@ export default function Hero() {
               className="text-base md:text-lg text-white/70 mb-8 max-w-2xl text-left"
               variants={itemVariants}
             >
-              Registration opens this summer. We are finalizing the bracket,
-              schedules, and community updates for a season built around
-              competitive play.
+              A one-day tournament at Russell Creek Park. 16 teams of 6+. $3/member.
+              Sign up now to secure your spot — date TBA, payment collected after finalization.
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-start">
-              <div className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-2 text-xs uppercase tracking-[0.35em] text-white/70">
-                Coming Summer 2026
-              </div>
+              <Link
+                href="https://tinyurl.com/dih2026"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-full bg-blue-500 hover:bg-blue-400 px-6 py-3 text-xs uppercase tracking-[0.35em] text-white font-semibold transition-colors"
+              >
+                Sign Up Now
+              </Link>
             </motion.div>
           </div>
 
           <motion.aside
             variants={itemVariants}
-            className="surface-panel rounded-lg px-6 py-8 text-left lg:justify-self-end lg:text-right"
+            className="surface-panel rounded-lg px-6 py-8 text-left lg:justify-self-end"
           >
-            <p className="eyebrow mb-3">Follow Us</p>
-            <p className="text-lg sm:text-xl text-white/80 leading-tight">
-              @dallas.international.hoopers
-            </p>
-            <Link
-              href="https://www.instagram.com/dallas.international.hoopers/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex text-xs uppercase tracking-[0.35em] text-white/60 hover:text-white"
-            >
-              Instagram
-            </Link>
+            <p className="eyebrow mb-4">Tournament Details</p>
+            <ul className="space-y-3 text-sm text-white/80">
+              <li className="flex items-start gap-3">
+                <span className="text-white/40 uppercase tracking-widest text-[10px] pt-0.5 shrink-0">Where</span>
+                <span>Russell Creek Park</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-white/40 uppercase tracking-widest text-[10px] pt-0.5 shrink-0">When</span>
+                <span>Date TBA — Summer 2026</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-white/40 uppercase tracking-widest text-[10px] pt-0.5 shrink-0">Format</span>
+                <span>One day · 16 teams of 6+</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-white/40 uppercase tracking-widest text-[10px] pt-0.5 shrink-0">Cost</span>
+                <span>$3 / member (pay after date confirmed)</span>
+              </li>
+            </ul>
+            <div className="mt-6 pt-5 border-t border-white/10">
+              <p className="text-[10px] uppercase tracking-[0.35em] text-white/40 mb-2">Follow Us</p>
+              <Link
+                href="https://www.instagram.com/dallas.international.hoopers/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs uppercase tracking-[0.35em] text-white/60 hover:text-white"
+              >
+                @dallas.international.hoopers
+              </Link>
+            </div>
           </motion.aside>
 
 
