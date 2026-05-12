@@ -58,7 +58,7 @@ export default function Hero() {
               className="text-base md:text-lg text-white/70 mb-8 max-w-2xl text-left"
               variants={itemVariants}
             >
-              A one-day tournament at Russell Creek Park. 16 teams of 6+. $3/member.
+              A one-day tournament at Russell Creek Park. Doubles. $20/team.
               Sign up now to secure your spot — date TBA, payment collected after finalization.
             </motion.p>
 
@@ -90,11 +90,11 @@ export default function Hero() {
               </li>
               <li className="flex items-start gap-3">
                 <span className="text-white/40 uppercase tracking-widest text-[10px] pt-0.5 shrink-0">Format</span>
-                <span>One day · 16 teams of 6+</span>
+                <span>One day · Doubles</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="text-white/40 uppercase tracking-widest text-[10px] pt-0.5 shrink-0">Cost</span>
-                <span>$3 / member (pay after date confirmed)</span>
+                <span>$20 / team (pay after date confirmed)</span>
               </li>
             </ul>
             <div className="mt-6 pt-5 border-t border-white/10">
