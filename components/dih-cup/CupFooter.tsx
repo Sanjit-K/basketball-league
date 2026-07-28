@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Instagram as InstagramIcon } from "lucide-react"
 import { CupMark } from "@/components/dih-cup/CupMark"
 import type { DihCupEvent } from "@/lib/dih-cup"
 
@@ -21,28 +22,19 @@ export function CupFooter({ footer }: CupFooterProps) {
           <span>{footer.location}</span>
         </div>
         <div className="cup-footer__links">
-          {footer.contactEmail ? (
-            <a href={`mailto:${footer.contactEmail}`} className="focus-ring">
-              {footer.contactEmail}
-            </a>
-          ) : (
-            <span>Contact email TBA</span>
-          )}
           {footer.instagramUrl ? (
             <a
               href={footer.instagramUrl}
               target="_blank"
               rel="noreferrer"
-              className="focus-ring"
+              className="cup-footer__instagram focus-ring"
             >
+              <InstagramIcon size={13} strokeWidth={1.7} aria-hidden="true" />
               {footer.instagramLabel}
             </a>
           ) : (
             <span>{footer.instagramLabel}</span>
           )}
-          <Link href={footer.registrationHref} className="focus-ring">
-            Registration
-          </Link>
         </div>
         <p className="cup-footer__legal">© {new Date().getFullYear()} Dallas International Hoopers</p>
       </div>

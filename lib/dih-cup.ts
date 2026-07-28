@@ -91,10 +91,8 @@ export interface DihCupEvent {
   footer: {
     date: string
     location: string
-    contactEmail: string | null
     instagramUrl: string | null
     instagramLabel: string
-    registrationHref: string
     wordmark: string
   }
 }
@@ -376,10 +374,9 @@ export const dihCupEvent: DihCupEvent = {
   footer: {
     date: "August 7",
     location: "Preston Meadow Park · Plano, TX",
-    contactEmail: null,
-    instagramUrl: null,
-    instagramLabel: "Instagram TBA",
-    registrationHref: "#register",
+    instagramUrl:
+      "https://www.instagram.com/dallas.international.hoopers?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    instagramLabel: "Instagram",
     wordmark: "DIH CUP",
   },
 }

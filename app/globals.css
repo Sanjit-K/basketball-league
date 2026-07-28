@@ -1343,6 +1343,16 @@ html {
   transition: color 140ms ease;
 }
 
+.cup-footer__instagram {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cup-footer__instagram svg {
+  flex: 0 0 auto;
+}
+
 .cup-footer__links a:hover,
 .cup-footer__links a:focus-visible {
   color: var(--cup-text);
