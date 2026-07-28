@@ -67,14 +67,6 @@ export function CupNav({ navigation }: CupNavProps) {
           <CupMark compact />
         </Link>
 
-        <nav className="cup-nav__desktop" aria-label="Tournament navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className="cup-nav__link focus-ring">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
         <Link href="#register" className="cup-button cup-button--small cup-nav__register focus-ring">
           Register
         </Link>

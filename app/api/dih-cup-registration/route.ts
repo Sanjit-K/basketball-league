@@ -4,6 +4,9 @@ import {
 } from "@/lib/dih-cup-registration"
 
 export const runtime = "nodejs"
+export const maxDuration = 60
+
+const GOOGLE_SHEETS_TIMEOUT_MS = 45_000
 
 type WebhookResult = {
   ok?: boolean
@@ -95,6 +98,8 @@ export async function POST(request: Request) {
     rulesAccepted: payload.rulesAccepted,
   }
 
+  const requestStartedAt = Date.now()
+
   try {
     const webhookResponse = await fetch(webhookUrl, {
       method: "POST",
@@ -108,12 +113,47 @@ export async function POST(request: Request) {
         submittedAt: new Date().toISOString(),
       }),
       cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
+      redirect: "manual",
+      signal: AbortSignal.timeout(GOOGLE_SHEETS_TIMEOUT_MS),
     })
+
+    const acceptedByGoogle =
+      webhookResponse.status === 302 || webhookResponse.status === 303
+
+    console.info("[dih-cup-registration] Google Sheets responded", {
+      acceptedByGoogle,
+      durationMs: Date.now() - requestStartedAt,
+      status: webhookResponse.status,
+    })
+
+    if (acceptedByGoogle) {
+      return Response.json(
+        {
+          message: "Your team registration was saved.",
+        },
+        { status: 201 },
+      )
+    }
 
     const webhookResult = (await webhookResponse
       .json()
       .catch(() => null)) as WebhookResult | null
+    const responseStatus = webhookResponse.ok
+      ? webhookResult?.ok === false
+        ? normalizeStatus(webhookResult.status)
+        : webhookResponse.status
+      : webhookResponse.status
+
+    if (responseStatus === 409) {
+      return Response.json(
+        {
+          message:
+            "This team is already recorded in the registration sheet. No further submission is needed.",
+          referenceId: webhookResult?.referenceId,
+        },
+        { status: 200 },
+      )
+    }
 
     if (!webhookResponse.ok || webhookResult?.ok === false) {
       return Response.json(
@@ -124,9 +164,7 @@ export async function POST(request: Request) {
           fieldErrors: webhookResult?.fieldErrors,
         },
         {
-          status: webhookResponse.ok
-            ? normalizeStatus(webhookResult?.status)
-            : webhookResponse.status,
+          status: responseStatus,
         },
       )
     }
@@ -140,11 +178,21 @@ export async function POST(request: Request) {
       },
       { status: 201 },
     )
-  } catch {
+  } catch (error) {
+    const errorName = error instanceof Error ? error.name : "UnknownError"
+    const timedOut =
+      errorName === "TimeoutError" || errorName === "AbortError"
+
+    console.error("[dih-cup-registration] Google Sheets request failed", {
+      durationMs: Date.now() - requestStartedAt,
+      errorName,
+    })
+
     return Response.json(
       {
-        message:
-          "Google Sheets could not be reached. Please try again.",
+        message: timedOut
+          ? "Google Sheets is taking longer than expected to confirm this registration. It may already be saved, so please check with the organizer before submitting again."
+          : "Google Sheets could not be reached. Please check your connection and try again.",
       },
       { status: 502 },
     )

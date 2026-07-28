@@ -40,6 +40,13 @@ export interface DisclosureItem {
   status: ContentStatus
 }
 
+export interface RegistrationNotice {
+  id: string
+  label: string
+  text: string
+  emphasis?: boolean
+}
+
 export interface DihCupEvent {
   name: string
   shortName: string
@@ -79,6 +86,7 @@ export interface DihCupEvent {
     paymentLabel: string
     paymentUrl: string | null
     endpointEnvironmentVariable: string
+    notices: readonly RegistrationNotice[]
   }
   footer: {
     date: string
@@ -107,9 +115,9 @@ export const dihCupEvent: DihCupEvent = {
   endsAt: "2026-08-07T21:00:00-05:00",
   date: "August 7",
   time: "4:30 PM–9:00 PM",
-  location: "Preston Meadow",
+  location: "Preston Meadow Park",
   teamFormat: "Teams of 5",
-  prize: "$250+ grand prize",
+  prize: "$250+ prize pool",
   availability: "10 team limit",
   description:
     "A one-night, competitive soccer tournament built for five-player teams.",
@@ -125,14 +133,14 @@ export const dihCupEvent: DihCupEvent = {
     },
     primaryCta: { label: "Register Your Team", href: "#register" },
     secondaryCta: { label: "View Details", href: "#format" },
-    angledCopy: ["$250+ grand prize", "Only 10 teams"],
+    angledCopy: ["$250 base prize", "Only 10 teams"],
   },
   details: [
     { id: "date", label: "Date", value: "August 7" },
     { id: "time", label: "Time", value: "4:30 PM–9:00 PM" },
-    { id: "location", label: "Location", value: "Preston Meadow" },
+    { id: "location", label: "Location", value: "Preston Meadow Park" },
     { id: "teams", label: "Format", value: "Teams of 5" },
-    { id: "prize", label: "Prize", value: "$250+ grand prize" },
+    { id: "prize", label: "Prize", value: "$250+ prize pool" },
     { id: "availability", label: "Availability", value: "10 teams only" },
   ],
   overview: [
@@ -154,12 +162,13 @@ export const dihCupEvent: DihCupEvent = {
     {
       value: "$250+",
       label: "Grand prize",
-      detail: "The winning team takes the announced grand prize.",
+      detail:
+        "First place is guaranteed $250, with the final award able to grow through event proceeds.",
     },
     {
-      value: "COMPETE",
+      value: "2X",
       label: "Match format",
-      detail: "A competitive tournament structure; final rules are TBA.",
+      detail: "Teams remain in contention until their second loss.",
     },
   ],
   format: [
@@ -167,22 +176,22 @@ export const dihCupEvent: DihCupEvent = {
       id: "team-size",
       label: "Team size",
       value: "5 players",
-      detail: "The announced tournament format is teams of five.",
+      detail: "Every registration must include a complete five-player roster.",
       status: "confirmed",
     },
     {
       id: "match-length",
       label: "Match length",
-      value: "TBA",
-      detail: "Match duration will be confirmed by the organizer.",
-      status: "tba",
+      value: "30 minutes",
+      detail: "Each scheduled match is played for 30 minutes.",
+      status: "confirmed",
     },
     {
       id: "elimination",
       label: "Elimination format",
-      value: "TBA",
-      detail: "The bracket and advancement structure are not yet confirmed.",
-      status: "tba",
+      value: "Double elimination",
+      detail: "A team is eliminated from the tournament after its second loss.",
+      status: "confirmed",
     },
     {
       id: "substitutions",
@@ -194,9 +203,9 @@ export const dihCupEvent: DihCupEvent = {
     {
       id: "tie-breaking",
       label: "Tie-breaking",
-      value: "TBA",
-      detail: "Tie-breaking and penalty procedures are not yet confirmed.",
-      status: "tba",
+      value: "Golden goal",
+      detail: "Matches tied after 30 minutes proceed to golden-goal overtime; the first goal wins.",
+      status: "confirmed",
     },
     {
       id: "capacity",
@@ -248,7 +257,7 @@ export const dihCupEvent: DihCupEvent = {
       id: "team-size",
       title: "Team size",
       content:
-        "The announced format is teams of five. Any reserve-player allowance will be confirmed in the final rules.",
+        "Each team must register exactly five players. One member submits the form for the entire team.",
       status: "confirmed",
     },
     {
@@ -284,8 +293,9 @@ export const dihCupEvent: DihCupEvent = {
     {
       id: "tie-breaking",
       title: "Tie-breaking",
-      content: "Tie-breaking procedures are TBA.",
-      status: "tba",
+      content:
+        "Matches tied at the end of 30 minutes proceed to golden-goal overtime. The first team to score wins the match.",
+      status: "confirmed",
     },
     {
       id: "weather",
@@ -305,7 +315,7 @@ export const dihCupEvent: DihCupEvent = {
       id: "roster-size",
       title: "How many players can register?",
       content:
-        "The announced format is teams of five. Any reserve-player allowance is TBA.",
+        "Each team registers five players. Only one member needs to complete the signup for the full team.",
       status: "confirmed",
     },
     {
@@ -330,24 +340,42 @@ export const dihCupEvent: DihCupEvent = {
       id: "updates",
       title: "How will teams receive updates?",
       content:
-        "The organizer's official update channel will be confirmed before registration opens.",
-      status: "tba",
+        "After registering, the listed contact will be added to an Instagram group chat. Check the email and phone number provided for team confirmation, payment instructions, and tournament updates.",
+      status: "confirmed",
     },
   ],
   registration: {
     heading: "Register your team",
     intro:
-      "Submit your team details to request one of 10 places in the DIH Cup. A spot is not confirmed until the organizer follows up.",
-    fee: "TBA",
-    deadline: "TBA",
-    paymentLabel: "Payment link TBA",
+      "One player may register on behalf of the entire team. Each entry must include a complete five-player roster.",
+    fee: "$5 per player",
+    deadline: "August 5",
+    paymentLabel: "Sent after signup",
     paymentUrl: null,
     endpointEnvironmentVariable:
       "NEXT_PUBLIC_DIH_CUP_REGISTRATION_ENDPOINT",
+    notices: [
+      {
+        id: "entry-fee",
+        label: "Entry & prize",
+        text: "Each player contributes a $5 entry fee ($25 per team). Every dollar is allocated to the prize pool; DIH retains no portion. The first-place award begins at $250 and may increase through concessions or an expanded tournament field.",
+        emphasis: true,
+      },
+      {
+        id: "event-location",
+        label: "Event",
+        text: "The tournament is scheduled for August 7 from 4:30 PM to 9:00 PM at Preston Meadow Park, 4340 Lorimar Drive, Plano, TX 75093. Match times may shift if delays occur.",
+      },
+      {
+        id: "team-updates",
+        label: "Communication",
+        text: "After registration, the team’s primary contact will be added to an Instagram group chat. Confirmation, payment instructions, and tournament updates will also be sent to the email address and phone number provided.",
+      },
+    ],
   },
   footer: {
     date: "August 7",
-    location: "Preston Meadow",
+    location: "Preston Meadow Park · Plano, TX",
     contactEmail: null,
     instagramUrl: null,
     instagramLabel: "Instagram TBA",

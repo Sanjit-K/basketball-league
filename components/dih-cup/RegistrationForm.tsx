@@ -121,6 +121,26 @@ export function RegistrationForm({ registration }: RegistrationFormProps) {
               </dd>
             </div>
           </dl>
+          <div className="cup-register__notices" aria-labelledby="registration-notices-heading">
+            <h3 id="registration-notices-heading" className="cup-register__notices-heading">
+              Registration details
+            </h3>
+            <ul className="cup-register__notice-list">
+              {registration.notices.map((notice) => (
+                <li
+                  className={
+                    notice.emphasis
+                      ? "cup-register__notice cup-register__notice--important"
+                      : "cup-register__notice"
+                  }
+                  key={notice.id}
+                >
+                  <span className="cup-register__notice-label">{notice.label}</span>
+                  <p>{notice.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <form className="cup-form" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -194,7 +214,10 @@ export function RegistrationForm({ registration }: RegistrationFormProps) {
           <label className="cup-checkbox">
             <input type="checkbox" {...register("rulesAccepted")} />
             <span aria-hidden="true" />
-            <span>I agree to organizer updates and the final tournament terms.</span>
+            <span>
+              I understand the $5-per-player entry fee and agree to organizer updates and the
+              final tournament terms.
+            </span>
           </label>
           {errors.rulesAccepted?.message ? (
             <p className="cup-field__error" role="alert">
@@ -211,6 +234,11 @@ export function RegistrationForm({ registration }: RegistrationFormProps) {
               {result.status === "success" && result.referenceId ? (
                 <p>Reference: {result.referenceId}</p>
               ) : null}
+              {result.status === "success" ? (
+                <p className="cup-form-status__share">
+                  Tell your friends you’re playing in the DIH Cup.
+                </p>
+              ) : null}
             </div>
           ) : null}
 
@@ -222,7 +250,8 @@ export function RegistrationForm({ registration }: RegistrationFormProps) {
             {isSubmitting ? "Submitting…" : "Register team"}
           </button>
           <p className="cup-form__fine-print">
-            Submitting this form requests a spot. Entry is confirmed only after organizer follow-up.
+            One registration covers the full team. Tournament placement is confirmed after
+            organizer follow-up.
           </p>
         </form>
       </div>
