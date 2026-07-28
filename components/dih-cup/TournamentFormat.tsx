@@ -26,8 +26,8 @@ export function TournamentFormat({ items }: TournamentFormatProps) {
             </h2>
           </div>
           <p className="cup-section__intro">
-            The final bracket and captain packet will lock once registration closes. Core details
-            stay centralized here for quick updates.
+            Ten five-player teams will compete in a double-elimination bracket. Final operating
+            rules and captain instructions will be shared after registration closes.
           </p>
         </Reveal>
 
