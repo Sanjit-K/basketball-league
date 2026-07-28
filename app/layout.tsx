@@ -1,9 +1,8 @@
 import type React from "react"
 import type { Metadata } from "next"
-import Link from "next/link"
-import Image from "next/image"
 import { Bebas_Neue, Manrope } from "next/font/google"
 import "./globals.css"
+import { SiteLogo } from "@/components/SiteLogo"
 import { ThemeProvider } from "@/components/theme-provider"
 
 const manrope = Manrope({
@@ -18,8 +17,9 @@ const bebas = Bebas_Neue({
 })
 
 export const metadata: Metadata = {
-  title: "Dallas International Hoopers",
-  description: "Join our basketball community in Dallas. Games every Friday at Russell Creek Park."
+  title: "The DIH Cup | August 7 at Preston Meadow",
+  description:
+    "The DIH Cup is a one-night 5v5 soccer tournament on August 7 at Preston Meadow, featuring a $250+ grand prize and limited team spots.",
 }
 
 export default function RootLayout({
@@ -28,22 +28,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${manrope.className} ${bebas.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <Link
-            href="/"
-            className="fixed right-4 top-4 z-50 w-40 h-12 sm:w-56 sm:h-16"
-            aria-label="Dallas International Hoopers"
-          >
-            <Image
-              src="/logodih.png"
-              alt="Dallas International Hoopers Logo"
-              fill
-              style={{ objectFit: "cover" }}
-              priority
-            />
-          </Link>
+          <SiteLogo />
           {children}
         </ThemeProvider>
       </body>

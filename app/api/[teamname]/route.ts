@@ -11,18 +11,19 @@ const getSupabase = () => {
 // GET request to fetch specific team stats
 export async function GET(
   req: NextRequest,
-  { params }: { params: { teamname: string } }
+  { params }: { params: Promise<{ teamname: string }> }
 ) {
   try {
+    const { teamname: teamNameParam } = await params;
     const supabase = getSupabase();
     if (!supabase) {
       return NextResponse.json({ error: 'Supabase env not configured' }, { status: 500 });
     }
-    if (!params?.teamname) {
+    if (!teamNameParam) {
       return NextResponse.json({ error: 'Team name is required' }, { status: 400 });
     }
 
-    const teamname = decodeURIComponent(params.teamname).toLowerCase();
+    const teamname = decodeURIComponent(teamNameParam).toLowerCase();
 
     let { data: team, error } = await supabase
       .from('teams')
