@@ -63,7 +63,6 @@ export interface DihCupEvent {
   description: string
   navigation: readonly NavigationItem[]
   hero: {
-    eyebrow: string
     image: {
       src: string
       alt: string
@@ -124,7 +123,6 @@ export const dihCupEvent: DihCupEvent = {
     { label: "Register", href: "#register" },
   ],
   hero: {
-    eyebrow: "One night. Limited field.",
     image: {
       src: "/dih-cup-trophy.webp",
       alt: "World championship soccer trophy with a pixelated RGB distortion effect",

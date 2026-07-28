@@ -14,7 +14,6 @@ export function CupHero({ event }: CupHeroProps) {
       <div className="cup-hero__grain" aria-hidden="true" />
       <div className="cup-shell cup-hero__layout">
         <div className="cup-hero__title-block">
-          <p className="cup-kicker cup-hero__eyebrow">{event.hero.eyebrow}</p>
           <h1 id="cup-title" className="cup-title" aria-label={event.name}>
             {event.titleStack.map((line) => (
               <span
