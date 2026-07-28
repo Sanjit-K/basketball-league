@@ -14,6 +14,8 @@ export type RegistrationResult =
       status: "success"
       message: string
       referenceId?: string
+      registrationStatus?: string
+      waitlisted?: boolean
     }
   | {
       status: "not_configured"
@@ -99,6 +101,19 @@ function getReferenceId(value: unknown): string | undefined {
   return typeof candidate === "string" && candidate.trim()
     ? candidate.trim()
     : undefined
+}
+
+function getRegistrationStatus(value: unknown): string | undefined {
+  if (!isRecord(value) || typeof value.registrationStatus !== "string") {
+    return undefined
+  }
+
+  const status = value.registrationStatus.trim()
+  return status || undefined
+}
+
+function getWaitlisted(value: unknown): boolean {
+  return isRecord(value) && value.waitlisted === true
 }
 
 function getFieldErrors(
@@ -217,6 +232,8 @@ export async function submitDihCupRegistration(
         getMessage(responseBody) ??
         "Your registration was submitted to the tournament organizer.",
       referenceId: getReferenceId(responseBody),
+      registrationStatus: getRegistrationStatus(responseBody),
+      waitlisted: getWaitlisted(responseBody),
     }
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {

@@ -116,7 +116,7 @@ export const dihCupEvent: DihCupEvent = {
   location: "Preston Meadow Park",
   teamFormat: "Teams of 5",
   prize: "$250+ prize pool",
-  availability: "10 team limit",
+  availability: "10 teams + open waitlist",
   description:
     "A one-night, competitive soccer tournament built for five-player teams.",
   navigation: [
@@ -131,7 +131,7 @@ export const dihCupEvent: DihCupEvent = {
     },
     primaryCta: { label: "Register Your Team", href: "#register" },
     secondaryCta: { label: "View Details", href: "#format" },
-    angledCopy: ["$250 base prize", "Only 10 teams"],
+    angledCopy: ["$250 base prize", "10 teams + waitlist"],
   },
   details: [
     { id: "date", label: "Date", value: "August 7" },
@@ -139,7 +139,7 @@ export const dihCupEvent: DihCupEvent = {
     { id: "location", label: "Location", value: "Preston Meadow Park" },
     { id: "teams", label: "Format", value: "Teams of 5" },
     { id: "prize", label: "Prize", value: "$250+ prize pool" },
-    { id: "availability", label: "Availability", value: "10 teams only" },
+    { id: "availability", label: "Availability", value: "Open waitlist after 10" },
   ],
   overview: [
     {
@@ -208,8 +208,8 @@ export const dihCupEvent: DihCupEvent = {
     {
       id: "capacity",
       label: "Registration capacity",
-      value: "10 teams",
-      detail: "Registration closes when all 10 team spots are confirmed.",
+      value: "10 teams + waitlist",
+      detail: "The first 10 teams enter the field; later registrations remain open on the waitlist.",
       status: "confirmed",
     },
   ],
@@ -345,7 +345,7 @@ export const dihCupEvent: DihCupEvent = {
   registration: {
     heading: "Register your team",
     intro:
-      "One player may register on behalf of the entire team. Each entry must include a complete five-player roster.",
+      "One player may register on behalf of the entire team. The first 10 teams enter the field; later registrations are added to the waitlist.",
     fee: "$5 per player",
     deadline: "August 5",
     paymentLabel: "Sent after signup",

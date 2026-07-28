@@ -1253,6 +1253,10 @@ html {
   border-left: 3px solid var(--glitch-green);
 }
 
+.cup-form-status--waitlisted {
+  border-left: 3px solid var(--glitch-blue);
+}
+
 .cup-form-status--notice {
   border-left: 3px solid var(--glitch-yellow);
 }

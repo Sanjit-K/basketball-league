@@ -22,5 +22,6 @@ shared secret never reach the browser.
 9. Restart the local server.
 
 The script creates a **DIH Cup Signups** tab automatically, appends one row per
-team, rejects duplicate team names or captain emails, and stops accepting
-entries after 10 teams.
+team, and rejects duplicate active team names or captain emails. The first 10
+active teams receive `Pending` status. Every later team remains eligible to
+submit and is automatically marked `Waitlisted`.

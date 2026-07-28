@@ -2,6 +2,7 @@ import {
   validateRegistration,
   type RegistrationPayload,
 } from "@/lib/dih-cup-registration"
+import { randomUUID } from "node:crypto"
 
 export const runtime = "nodejs"
 export const maxDuration = 60
@@ -12,6 +13,8 @@ type WebhookResult = {
   ok?: boolean
   message?: string
   referenceId?: string
+  registrationStatus?: string
+  waitlisted?: boolean
   status?: number
   fieldErrors?: Partial<Record<keyof RegistrationPayload, string>>
 }
@@ -41,6 +44,71 @@ function normalizeStatus(value: unknown): number {
   return typeof value === "number" && value >= 400 && value <= 599
     ? value
     : 502
+}
+
+function isWebhookResult(value: unknown): value is WebhookResult {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+}
+
+async function readWebhookResult(
+  response: Response,
+): Promise<WebhookResult | null> {
+  const value = await response.json().catch(() => null)
+  return isWebhookResult(value) ? value : null
+}
+
+function successResponse(
+  result: WebhookResult | null,
+  fallbackReferenceId: string,
+) {
+  const waitlisted =
+    result?.waitlisted === true ||
+    result?.registrationStatus?.trim().toLowerCase() === "waitlisted"
+
+  return Response.json(
+    {
+      message:
+        result?.message ??
+        (waitlisted
+          ? "Your team has been added to the DIH Cup waitlist."
+          : "Your team registration was saved."),
+      referenceId: result?.referenceId ?? fallbackReferenceId,
+      registrationStatus:
+        result?.registrationStatus ?? (waitlisted ? "Waitlisted" : "Pending"),
+      waitlisted,
+    },
+    { status: 201 },
+  )
+}
+
+async function lookupSavedRegistration(
+  webhookUrl: string,
+  referenceId: string,
+  signal: AbortSignal,
+): Promise<WebhookResult | null> {
+  try {
+    const statusUrl = new URL(webhookUrl)
+    statusUrl.searchParams.set("action", "status")
+    statusUrl.searchParams.set("referenceId", referenceId)
+
+    const webhookSecret =
+      process.env.DIH_CUP_GOOGLE_SHEETS_WEBHOOK_SECRET?.trim()
+
+    if (webhookSecret) {
+      statusUrl.searchParams.set("webhookSecret", webhookSecret)
+    }
+
+    const response = await fetch(statusUrl, {
+      cache: "no-store",
+      redirect: "follow",
+      signal,
+    })
+    const result = await readWebhookResult(response)
+
+    return response.ok && result?.ok !== false ? result : null
+  } catch {
+    return null
+  }
 }
 
 export async function POST(request: Request) {
@@ -99,6 +167,8 @@ export async function POST(request: Request) {
   }
 
   const requestStartedAt = Date.now()
+  const referenceId = `DIH-${randomUUID().slice(0, 8).toUpperCase()}`
+  const requestSignal = AbortSignal.timeout(GOOGLE_SHEETS_TIMEOUT_MS)
 
   try {
     const webhookResponse = await fetch(webhookUrl, {
@@ -110,11 +180,12 @@ export async function POST(request: Request) {
         ...normalizedPayload,
         webhookSecret:
           process.env.DIH_CUP_GOOGLE_SHEETS_WEBHOOK_SECRET ?? "",
+        referenceId,
         submittedAt: new Date().toISOString(),
       }),
       cache: "no-store",
       redirect: "manual",
-      signal: AbortSignal.timeout(GOOGLE_SHEETS_TIMEOUT_MS),
+      signal: requestSignal,
     })
 
     const acceptedByGoogle =
@@ -127,17 +198,16 @@ export async function POST(request: Request) {
     })
 
     if (acceptedByGoogle) {
-      return Response.json(
-        {
-          message: "Your team registration was saved.",
-        },
-        { status: 201 },
+      const savedRegistration = await lookupSavedRegistration(
+        webhookUrl,
+        referenceId,
+        requestSignal,
       )
+
+      return successResponse(savedRegistration, referenceId)
     }
 
-    const webhookResult = (await webhookResponse
-      .json()
-      .catch(() => null)) as WebhookResult | null
+    const webhookResult = await readWebhookResult(webhookResponse)
     const responseStatus = webhookResponse.ok
       ? webhookResult?.ok === false
         ? normalizeStatus(webhookResult.status)
@@ -145,13 +215,14 @@ export async function POST(request: Request) {
       : webhookResponse.status
 
     if (responseStatus === 409) {
-      return Response.json(
+      return successResponse(
         {
+          ...webhookResult,
           message:
+            webhookResult?.message ??
             "This team is already recorded in the registration sheet. No further submission is needed.",
-          referenceId: webhookResult?.referenceId,
         },
-        { status: 200 },
+        referenceId,
       )
     }
 
@@ -169,15 +240,7 @@ export async function POST(request: Request) {
       )
     }
 
-    return Response.json(
-      {
-        message:
-          webhookResult?.message ??
-          "Your team registration was saved.",
-        referenceId: webhookResult?.referenceId,
-      },
-      { status: 201 },
-    )
+    return successResponse(webhookResult, referenceId)
   } catch (error) {
     const errorName = error instanceof Error ? error.name : "UnknownError"
     const timedOut =

@@ -39,9 +39,13 @@ const DEFAULT_VALUES: RegistrationValues = {
 
 type RegistrationFormProps = {
   registration: DihCupEvent["registration"]
+  tournamentDate: string
 }
 
-export function RegistrationForm({ registration }: RegistrationFormProps) {
+export function RegistrationForm({
+  registration,
+  tournamentDate,
+}: RegistrationFormProps) {
   const [result, setResult] = useState<RegistrationResult | null>(null)
   const {
     register,
@@ -85,7 +89,9 @@ export function RegistrationForm({ registration }: RegistrationFormProps) {
 
   const statusTone =
     result?.status === "success"
-      ? "cup-form-status--success"
+      ? result.waitlisted
+        ? "cup-form-status--waitlisted"
+        : "cup-form-status--success"
       : result?.status
         ? "cup-form-status--notice"
         : ""
@@ -105,7 +111,11 @@ export function RegistrationForm({ registration }: RegistrationFormProps) {
               <dd>{registration.fee}</dd>
             </div>
             <div>
-              <dt>Deadline</dt>
+              <dt>Tournament date</dt>
+              <dd>{tournamentDate}</dd>
+            </div>
+            <div>
+              <dt>Registration deadline</dt>
               <dd>{registration.deadline}</dd>
             </div>
             <div>
@@ -228,7 +238,11 @@ export function RegistrationForm({ registration }: RegistrationFormProps) {
           {result ? (
             <div className={`cup-form-status ${statusTone}`} role="status">
               <strong>
-                {result.status === "success" ? "Registration received" : "Registration update"}
+                {result.status === "success"
+                  ? result.waitlisted
+                    ? "Waitlist confirmed"
+                    : "Registration received"
+                  : "Registration update"}
               </strong>
               <p>{result.message}</p>
               {result.status === "success" && result.referenceId ? (

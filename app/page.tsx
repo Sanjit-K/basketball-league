@@ -12,7 +12,10 @@ export default function Home() {
       <main>
         <CupHero event={dihCupEvent} />
         <TournamentFormat items={dihCupEvent.format} />
-        <RegistrationForm registration={dihCupEvent.registration} />
+        <RegistrationForm
+          registration={dihCupEvent.registration}
+          tournamentDate={dihCupEvent.date}
+        />
       </main>
       <CupFooter footer={dihCupEvent.footer} />
     </div>
