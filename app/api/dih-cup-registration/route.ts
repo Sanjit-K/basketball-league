@@ -8,6 +8,8 @@ export const runtime = "nodejs"
 export const maxDuration = 60
 
 const GOOGLE_SHEETS_TIMEOUT_MS = 45_000
+const DEFAULT_GOOGLE_SHEETS_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbzaOvBDvTUjI_wZSGievnjG-VRDMNhr3UY5peBiJCcqo07B8pLBjmlELBI3VjBiU0-B4Q/exec"
 
 type WebhookResult = {
   ok?: boolean
@@ -145,7 +147,8 @@ export async function POST(request: Request) {
   }
 
   const webhookUrl =
-    process.env.DIH_CUP_GOOGLE_SHEETS_WEBHOOK_URL?.trim()
+    process.env.DIH_CUP_GOOGLE_SHEETS_WEBHOOK_URL?.trim() ||
+    DEFAULT_GOOGLE_SHEETS_WEBHOOK_URL
 
   if (!webhookUrl) {
     return Response.json(

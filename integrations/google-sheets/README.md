@@ -15,8 +15,9 @@ shared secret never reach the browser.
 5. Choose **Deploy → New deployment → Web app**.
 6. Run the app as yourself and allow access for anyone who can submit the public
    tournament form.
-7. Copy the deployed `/exec` URL into
-   `DIH_CUP_GOOGLE_SHEETS_WEBHOOK_URL` in `.env.local`.
+7. For a different spreadsheet, copy its deployed `/exec` URL into
+   `DIH_CUP_GOOGLE_SHEETS_WEBHOOK_URL` in `.env.local`. The current DIH Cup
+   endpoint is already the production fallback.
 8. If a shared secret was added, copy the same value into
    `DIH_CUP_GOOGLE_SHEETS_WEBHOOK_SECRET`.
 9. Restart the local server.
