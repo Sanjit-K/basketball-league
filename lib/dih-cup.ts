@@ -120,6 +120,7 @@ export const dihCupEvent: DihCupEvent = {
     "A one-night, competitive soccer tournament built for five-player teams.",
   navigation: [
     { label: "Format", href: "#format" },
+    { label: "Schedule", href: "#schedule" },
     { label: "Register", href: "#register" },
   ],
   hero: {
@@ -128,7 +129,7 @@ export const dihCupEvent: DihCupEvent = {
       alt: "World championship soccer trophy with a pixelated RGB distortion effect",
     },
     primaryCta: { label: "Register Your Team", href: "#register" },
-    secondaryCta: { label: "View Details", href: "#format" },
+    secondaryCta: { label: "Live Schedules", href: "#schedule" },
     angledCopy: ["$250 base prize", "10 teams + waitlist"],
   },
   details: [
