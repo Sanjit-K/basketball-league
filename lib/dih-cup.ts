@@ -119,16 +119,15 @@ export const dihCupEvent: DihCupEvent = {
   description:
     "A one-night, competitive soccer tournament built for five-player teams.",
   navigation: [
-    { label: "Format", href: "#format" },
     { label: "Schedule", href: "#schedule" },
-    { label: "Register", href: "#register" },
+    { label: "Bracket", href: "#schedule" },
   ],
   hero: {
     image: {
       src: "/dih-cup-trophy.webp",
       alt: "World championship soccer trophy with a pixelated RGB distortion effect",
     },
-    primaryCta: { label: "Register Your Team", href: "#register" },
+    primaryCta: { label: "View Live Bracket", href: "#schedule" },
     secondaryCta: { label: "Live Schedules", href: "#schedule" },
     angledCopy: ["$250 base prize", "10 teams + waitlist"],
   },
@@ -179,8 +178,8 @@ export const dihCupEvent: DihCupEvent = {
     {
       id: "match-length",
       label: "Match length",
-      value: "30 minutes",
-      detail: "Each scheduled match is played for 30 minutes.",
+      value: "First to 5 · 20 minutes",
+      detail: "Games are first to 5, with a 20-minute time limit if neither team reaches 5 first.",
       status: "confirmed",
     },
     {
@@ -201,7 +200,7 @@ export const dihCupEvent: DihCupEvent = {
       id: "tie-breaking",
       label: "Tie-breaking",
       value: "Golden goal",
-      detail: "Matches tied after 30 minutes proceed to golden-goal overtime; the first goal wins.",
+      detail: "If neither team reaches 5 within 20 minutes, play continues to the next goal.",
       status: "confirmed",
     },
     {
@@ -291,7 +290,7 @@ export const dihCupEvent: DihCupEvent = {
       id: "tie-breaking",
       title: "Tie-breaking",
       content:
-        "Matches tied at the end of 30 minutes proceed to golden-goal overtime. The first team to score wins the match.",
+        "Games are first to 5 with a 20-minute limit. If the score is tied when time expires, play continues to the next goal.",
       status: "confirmed",
     },
     {
@@ -361,7 +360,7 @@ export const dihCupEvent: DihCupEvent = {
       {
         id: "event-location",
         label: "Event",
-        text: "The tournament is scheduled for August 7 from 4:30 PM to 9:00 PM at Preston Meadow Park, 4340 Lorimar Drive, Plano, TX 75093. Match times may shift if delays occur.",
+        text: "The tournament is scheduled for August 7 from 4:30 PM to 9:00 PM at Preston Meadow Park, 4340 Lorimar Drive, Plano, TX 75093. Matches are first to 5 with a 20-minute limit and may shift if delays occur.",
       },
       {
         id: "team-updates",

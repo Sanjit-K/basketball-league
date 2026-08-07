@@ -67,8 +67,8 @@ export function CupNav({ navigation }: CupNavProps) {
           <CupMark compact />
         </Link>
 
-        <Link href="#register" className="cup-button cup-button--small cup-nav__register focus-ring">
-          Register
+        <Link href="#schedule" className="cup-button cup-button--small cup-nav__register focus-ring">
+          Bracket
         </Link>
 
         <button
@@ -105,12 +105,12 @@ export function CupNav({ navigation }: CupNavProps) {
             </Link>
           ))}
           <Link
-            href="#register"
+            href="#schedule"
             className="cup-button cup-button--light cup-nav__mobile-cta focus-ring"
             tabIndex={isOpen ? 0 : -1}
             onClick={closeMenu}
           >
-            Register your team
+            View bracket
           </Link>
         </nav>
       </div>

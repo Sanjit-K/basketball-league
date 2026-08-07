@@ -71,6 +71,26 @@ export function CupHero({ event }: CupHeroProps) {
           </div>
         </div>
 
+        <Link
+          href="/map-dih.png"
+          target="_blank"
+          className="cup-hero__parking focus-ring"
+          aria-label="Open the full parking map"
+        >
+          <Image
+            src="/map-dih.png"
+            alt="Parking east of Daffron Elementary School with tournament fields south of the lot"
+            width={968}
+            height={707}
+            sizes="(max-width: 620px) 42vw, 160px"
+          />
+          <span className="cup-hero__parking-copy">
+            <span className="cup-kicker">Game day arrival</span>
+            <strong>Park here</strong>
+            <span>East of Daffron Elementary, off Lorimar Drive. Tap for the full map.</span>
+          </span>
+        </Link>
+
         <p className="cup-hero__edition" aria-hidden="true">
           DIH / 2026 / PRESTON MEADOW
         </p>
